@@ -1,0 +1,9 @@
+# Copy to terraform.tfvars and edit before the first apply.
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# Get your public IP with:  curl -s https://checkip.amazonaws.com
+aws_region       = "us-east-1"
+project_name     = "tc3-iac"
+environment      = "dev"
+instance_type    = "t3.micro"
+ssh_ingress_cidr = "203.0.113.42/32" # <-- YOUR_IP/32
