@@ -1,0 +1,30 @@
+# ---- Terraform ----
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+.terraformrc
+terraform.rc
+tfplan
+*.tfplan
+
+# ---- Secrets ----
+*.pem
+*.key
+.env
+
+# ---- Ansible ----
+ansible/inventory.ini
+*.retry
+.ansible/
+
+# ---- OS / editor ----
+.DS_Store
+.vscode/
+.idea/
