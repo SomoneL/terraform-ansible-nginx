@@ -1,0 +1,70 @@
+---
+# ===========================================================================
+# Proves the IAM instance profile actually works.
+#
+# Nothing here configures credentials. The AWS CLI pulls temporary creds from
+# the instance metadata service because Terraform attached the role. If the
+# IAM wiring is wrong, this role fails loudly instead of the bucket sitting
+# there unused as decoration.
+# ===========================================================================
+
+- name: Install unzip (needed for the AWS CLI v2 installer)
+  ansible.builtin.apt:
+    name: unzip
+    state: present
+
+- name: Check whether the AWS CLI is already installed
+  ansible.builtin.command: aws --version
+  register: aws_cli_check
+  changed_when: false
+  failed_when: false
+
+- name: Download the AWS CLI v2 installer
+  ansible.builtin.get_url:
+    url: https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+    dest: /tmp/awscliv2.zip
+    mode: "0644"
+  when: aws_cli_check.rc != 0
+
+- name: Unpack the installer
+  ansible.builtin.unarchive:
+    src: /tmp/awscliv2.zip
+    dest: /tmp
+    remote_src: true
+  when: aws_cli_check.rc != 0
+
+- name: Install the AWS CLI
+  ansible.builtin.command: /tmp/aws/install
+  when: aws_cli_check.rc != 0
+  changed_when: true
+
+- name: Confirm the instance can assume its role
+  ansible.builtin.command: aws sts get-caller-identity --output json
+  register: caller_identity
+  changed_when: false
+  environment:
+    AWS_DEFAULT_REGION: "{{ aws_region }}"
+
+- name: Show the assumed identity
+  ansible.builtin.debug:
+    msg: "{{ (caller_identity.stdout | from_json).Arn }}"
+
+- name: Upload the deployed page to S3
+  ansible.builtin.command: >-
+    aws s3 cp {{ site_root }}/index.html
+    s3://{{ s3_bucket }}/deployments/index-{{ ansible_date_time.epoch }}.html
+  register: s3_upload
+  changed_when: true
+  environment:
+    AWS_DEFAULT_REGION: "{{ aws_region }}"
+
+- name: List the bucket to confirm the write landed
+  ansible.builtin.command: "aws s3 ls s3://{{ s3_bucket }}/deployments/"
+  register: s3_listing
+  changed_when: false
+  environment:
+    AWS_DEFAULT_REGION: "{{ aws_region }}"
+
+- name: Show bucket contents
+  ansible.builtin.debug:
+    var: s3_listing.stdout_lines

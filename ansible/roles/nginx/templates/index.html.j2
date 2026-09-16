@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- {{ ansible_managed }} -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ page_title }}</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0f1117;
+      color: #e8eaf0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .card {
+      max-width: 44rem;
+      padding: 3rem 2.5rem;
+      border: 1px solid #262b38;
+      border-radius: 14px;
+      background: #161a23;
+    }
+    h1 { font-size: 2.75rem; margin: 0 0 .5rem; letter-spacing: -.02em; }
+    p.sub { margin: 0 0 2rem; color: #9aa3b5; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; margin: 0; }
+    dt { color: #7e879b; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+    dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; }
+    footer { margin-top: 2rem; font-size: .8rem; color: #6b7385; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>{{ page_title }}</h1>
+    <p class="sub">{{ page_subtitle }}</p>
+
+    <dl>
+      <dt>Hostname</dt><dd>{{ ansible_hostname }}</dd>
+      <dt>Instance</dt><dd>{{ instance_id | default('n/a') }}</dd>
+      <dt>Region</dt><dd>{{ aws_region | default('n/a') }}</dd>
+      <dt>Private IP</dt><dd>{{ ansible_default_ipv4.address }}</dd>
+      <dt>OS</dt><dd>{{ ansible_distribution }} {{ ansible_distribution_version }}</dd>
+      <dt>Web server</dt><dd>nginx</dd>
+      <dt>Asset bucket</dt><dd>{{ s3_bucket | default('n/a') }}</dd>
+      <dt>Deployed</dt><dd>{{ ansible_date_time.iso8601 }}</dd>
+    </dl>
+
+    <footer>Cloud Engineer Coding Challenge 3 &mdash; Terraform + Ansible on AWS</footer>
+  </main>
+</body>
+</html>

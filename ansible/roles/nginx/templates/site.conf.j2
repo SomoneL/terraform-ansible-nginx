@@ -1,0 +1,24 @@
+# {{ ansible_managed }}
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    root {{ site_root }};
+    index index.html;
+    server_name _;
+
+    server_tokens off;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Cheap health endpoint for curl checks and future load balancers
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+}

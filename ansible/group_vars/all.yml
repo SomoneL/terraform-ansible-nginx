@@ -1,0 +1,8 @@
+---
+# Single source of truth for values both roles need.
+# Host-specific values (public IP, s3_bucket, aws_region, instance_id) come
+# from inventory.ini, which Terraform generates.
+site_name: tc3
+site_root: /var/www/tc3
+page_title: "Hello, World!"
+page_subtitle: "Provisioned with Terraform, configured with Ansible."

@@ -1,0 +1,5 @@
+---
+site_name: tc3
+site_root: /var/www/tc3
+page_title: "Hello, World!"
+page_subtitle: "Provisioned with Terraform, configured with Ansible."
