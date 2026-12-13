@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------
 # Networking
 #
-# The challenge does not require a custom VPC, and a custom VPC with private
+# This project does not need a custom VPC, and a custom VPC with private
 # subnets would drag in a NAT Gateway (~$32/month). We use the account's
 # default VPC and its first default subnet: zero extra cost, and the instance
 # still gets a public IP so Ansible can reach it over SSH.

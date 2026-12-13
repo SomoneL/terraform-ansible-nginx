@@ -35,7 +35,7 @@ output "public_dns" {
 }
 
 output "website_url" {
-  description = "Paste this into the challenge submission."
+  description = "Public URL of the nginx site."
   value       = "http://${aws_instance.web.public_ip}"
 }
 
