@@ -1,5 +1,9 @@
 # Provision with Terraform, Configure with Ansible
 
+## Architecture
+
+![Architecture](docs/architecture.png)
+
 Provisions AWS infrastructure with **Terraform** and configures it with **Ansible**. The result is an EC2 instance running nginx and serving a "Hello, World!" page, plus a private S3 bucket the instance can read and write through an IAM role.
 
 **Live URL:** `http://<INSTANCE_PUBLIC_IP>` — replace with the value of `terraform output website_url` after your apply.
